@@ -1,0 +1,115 @@
+/// 1
+let arr = [5, 2, 9, 1, 7];
+
+/// 2
+let sum = 0;
+for (let i = 0; i < arr.length; i++) {
+    sum = sum + arr[i];
+}
+let avg = sum / arr.length;
+/// 3
+let min = arr[0];
+let max = arr[0];
+
+for (let i = 0; i < arr.length; i++) {
+    if (arr[i] < min) {
+        min = arr[i];
+    }
+    if (arr[i] > max) {
+        max = arr[i];
+    }
+}
+/// 4
+arr.sort();
+
+/// 5
+console.log("Середнє:", avg);
+console.log("Мін:", min);
+console.log("Макс:", max);
+console.log("Сортований:", arr);
+/// 2 Завдання
+/// 1
+let users = [
+    { name: "Іван", age: 17 },
+    { name: "Оля", age: 22 },
+    { name: "Петро", age: 15 }
+];
+
+// 2
+let adults = [];
+for (let i = 0; i < users.length; i++) {
+    if (users[i].age > 18) {
+        adults.push(users[i]);
+    }
+}
+
+// 3
+let names = [];
+for (let i = 0; i < users.length; i++) {
+    names.push(users[i].name);
+}
+
+// 4
+let sum = 0;
+for (let i = 0; i < users.length; i++) {
+    sum = sum + users[i].age;
+}
+let avg = sum / users.length;
+
+/// 5
+console.log(adults);
+console.log(names);
+console.log(avg);
+/// 3 Завдання
+let products = [
+    { name: "Яблуко", category: "Фрукти" },
+    { name: "Банан", category: "Фрукти" },
+    { name: "Хліб", category: "Випічка" }
+];
+
+let groups = {};
+
+for (let i = 0; i < products.length; i++) {
+    let category = products[i].category;
+    let name = products[i].name;
+
+    if (!groups[category]) {
+        groups[category] = [];
+    }
+
+    groups[category].push(name);
+}
+
+console.log(groups);
+/// 4 Завдання
+let students = {
+    Іван: { math: 80, eng: 70, phys: 90 },
+    Оля: { math: 95, eng: 85, phys: 88 }
+};
+
+for (let name in students) {
+    let marks = students[name];
+
+    let sum = 0;
+    let count = 0;
+
+    for (let subject in marks) {
+        sum = sum + marks[subject];
+        count++;
+    }
+
+    let avg = sum / count;
+
+    console.log(name + ": " + avg);
+}
+/// 5 Завдання
+let names = ["Іван", "Оля", "Петро"];
+
+let obj = {};
+
+for (let i = 0; i < names.length; i++) {
+    let name = names[i];
+    obj[name] = name.length;
+}
+
+console.log(obj);
